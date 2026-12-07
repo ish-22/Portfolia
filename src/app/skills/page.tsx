@@ -24,13 +24,22 @@ export const metadata: Metadata = {
     description:
       "Technical competencies in React, Next.js, TypeScript, Node.js, Spring Boot, PostgreSQL, AWS, and AI integrations.",
     url: "https://ishan-chinthaka.vercel.app/skills",
-    type: "website"
+    type: "website",
+    images: [
+      {
+        url: "/portfolio-hero.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Ishan Chinthaka — Technical Skills & Engineering Stack"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "Technical Skills & Tech Stack | Ishan Chinthaka",
     description:
       "Core technology competencies in React, Next.js, TypeScript, Node.js, Spring Boot, and PostgreSQL.",
+    images: ["/portfolio-hero.jpeg"],
     creator: "@ish_22"
   }
 };

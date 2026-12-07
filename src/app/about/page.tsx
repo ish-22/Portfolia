@@ -22,13 +22,22 @@ export const metadata: Metadata = {
     description:
       "Commercial experience building production web applications, scalable REST APIs, and database-driven solutions. Cardiff Metropolitan University BSc (Hons) 2:1.",
     url: "https://ishan-chinthaka.vercel.app/about",
-    type: "profile"
+    type: "profile",
+    images: [
+      {
+        url: "/portfolio-hero.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Ishan Chinthaka — Full-Stack Software Engineer"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "About Me — Software Engineer | Ishan Chinthaka",
     description:
       "Full-Stack Software Engineer from Sri Lanka building reliable web software, scalable APIs, and database solutions.",
+    images: ["/portfolio-hero.jpeg"],
     creator: "@ish_22"
   }
 };

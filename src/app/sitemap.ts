@@ -1,56 +1,27 @@
 import { MetadataRoute } from "next";
 import { selectedProjects, secondaryProjects } from "@/data/portfolio";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = "https://ishan-chinthaka.vercel.app";
-  const lastModified = new Date();
+const BASE = "https://ishan-chinthaka.vercel.app";
 
+// Last meaningful content update for the portfolio site (experience/projects updated)
+const SITE_UPDATED = "2026-01-15";
+
+export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: siteUrl,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1.0
-    },
-    {
-      url: `${siteUrl}/about`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${siteUrl}/projects`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9
-    },
-    {
-      url: `${siteUrl}/experience`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${siteUrl}/skills`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8
-    },
-    {
-      url: `${siteUrl}/contact`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8
-    }
+    { url: BASE,                    lastModified: SITE_UPDATED },
+    { url: `${BASE}/about`,         lastModified: SITE_UPDATED },
+    { url: `${BASE}/projects`,      lastModified: SITE_UPDATED },
+    { url: `${BASE}/experience`,    lastModified: SITE_UPDATED },
+    { url: `${BASE}/skills`,        lastModified: SITE_UPDATED },
+    { url: `${BASE}/contact`,       lastModified: SITE_UPDATED },
   ];
 
   const allProjects = [...selectedProjects, ...secondaryProjects];
 
   const projectPages: MetadataRoute.Sitemap = allProjects.map((p) => ({
-    url: `${siteUrl}/projects/${p.slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.85
+    url: `${BASE}/projects/${p.slug}`,
+    // Use end-of-year date based on the project's stated completion year
+    lastModified: `${p.year}-12-31`,
   }));
 
   return [...staticPages, ...projectPages];

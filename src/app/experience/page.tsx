@@ -20,15 +20,24 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Professional Experience | Ishan Chinthaka",
     description:
-      "Associate Software Engineer at Amazoft IT. Production web features in React/TypeScript, PostgreSQL schema optimization, and Agile sprint delivery.",
+      "Associate Software Engineer at Amazoft IT. Production web features in React/TypeScript, PostgreSQL schema optimisation, and Agile sprint delivery.",
     url: "https://ishan-chinthaka.vercel.app/experience",
-    type: "profile"
+    type: "website",
+    images: [
+      {
+        url: "/portfolio-hero.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Ishan Chinthaka — Professional Software Engineering Experience"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "Professional Experience | Ishan Chinthaka",
     description:
       "Commercial software development track record at Amazoft IT and academic foundations from Cardiff Met.",
+    images: ["/portfolio-hero.jpeg"],
     creator: "@ish_22"
   }
 };

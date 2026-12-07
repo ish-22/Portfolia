@@ -79,9 +79,9 @@ const techItemsData = [
 
 const techStack = [
     "React.js", "Next.js", "TypeScript", "JavaScript", "Java", "Spring Boot",
-    "Node.js", "Express.js", "PHP", "Laravel", ".NET Core", "Tailwind CSS",
-    "PostgreSQL", "MySQL", "MongoDB", "SQLite", "Redis", "AWS", "Docker",
-    "Git", "GitHub", "Postman", "Figma", "Amazon Bedrock", "REST APIs"
+    "Node.js", "Express.js", "PHP", "Laravel", "Tailwind CSS",
+    "PostgreSQL", "MySQL", "Redis", "AWS", "Docker",
+    "Git", "GitHub", "Postman", "Amazon Bedrock", "REST APIs"
 ];
 
 const doubled = [...techStack, ...techStack];
