@@ -26,6 +26,18 @@ export async function generateStaticParams() {
     return [...canonical, ...aliases];
 }
 
+/** Trim a string to at most `max` characters at a word boundary. */
+function trimDescription(text: string, max = 155): string {
+    if (text.length <= max) return text;
+    const cut = text.lastIndexOf(" ", max);
+    return text.slice(0, cut > 0 ? cut : max) + "\u2026";
+}
+
+/** Convert ALL-CAPS project title to Title Case for use in keywords. */
+function toTitleCase(str: string): string {
+    return str.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export async function generateMetadata({ params }: { params: CaseStudyParams }): Promise<Metadata> {
     const { slug } = await params;
     const allProjects = [...selectedProjects, ...secondaryProjects];
@@ -33,20 +45,21 @@ export async function generateMetadata({ params }: { params: CaseStudyParams }):
     const project = allProjects.find((p) => p.slug === targetSlug);
 
     if (!project) {
-        return {
-            title: "Project Not Found"
-        };
+        return { title: "Project Not Found", robots: { index: false } };
     }
 
     const siteUrl = "https://ishan-chinthaka.vercel.app";
+    const rawDescription = project.overview || project.description;
+    const description = trimDescription(rawDescription);
+    const titleCased = toTitleCase(project.title);
 
     return {
-        title: `${project.title} — Case Study`,
-        description: project.overview || project.description,
+        title: `${titleCased} — Case Study`,
+        description,
         keywords: [
-            project.title,
-            `${project.title} case study`,
-            `${project.title} architecture`,
+            titleCased,
+            `${titleCased} case study`,
+            `${titleCased} architecture`,
             ...project.stack,
             "Ishan Chinthaka",
             "Software Engineer Sri Lanka",
@@ -56,8 +69,8 @@ export async function generateMetadata({ params }: { params: CaseStudyParams }):
             canonical: `/projects/${project.slug}`
         },
         openGraph: {
-            title: `${project.title} | ${project.subtitle}`,
-            description: project.overview,
+            title: `${titleCased} | ${project.subtitle}`,
+            description,
             url: `${siteUrl}/projects/${project.slug}`,
             type: "article",
             images: [
@@ -65,15 +78,16 @@ export async function generateMetadata({ params }: { params: CaseStudyParams }):
                     url: project.image,
                     width: 1200,
                     height: 630,
-                    alt: `${project.title} system overview preview`
+                    alt: `${titleCased} — ${project.subtitle}`
                 }
             ]
         },
         twitter: {
             card: "summary_large_image",
-            title: `${project.title} | ${project.subtitle}`,
-            description: project.overview,
-            images: [project.image]
+            title: `${titleCased} | ${project.subtitle}`,
+            description,
+            images: [project.image],
+            creator: "@ish_22"
         }
     };
 }

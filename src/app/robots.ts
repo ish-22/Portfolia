@@ -1,16 +1,13 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = "https://ishan-chinthaka.vercel.app";
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/api/"]
+        disallow: "/api/"
       }
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl
+    sitemap: "https://ishan-chinthaka.vercel.app/sitemap.xml"
   };
 }

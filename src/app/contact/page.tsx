@@ -22,13 +22,22 @@ export const metadata: Metadata = {
     description:
       "Available for software engineering opportunities and technical collaboration. Reach out directly via email, WhatsApp (+94 76 527 4750), or direct message form.",
     url: "https://ishan-chinthaka.vercel.app/contact",
-    type: "website"
+    type: "website",
+    images: [
+      {
+        url: "/portfolio-hero.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Contact Ishan Chinthaka — Full-Stack Software Engineer"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact & Inquiries | Ishan Chinthaka",
     description:
       "Connect directly with Ishan Chinthaka for software development projects, employment, or technical inquiries.",
+    images: ["/portfolio-hero.jpeg"],
     creator: "@ish_22"
   }
 };

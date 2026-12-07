@@ -24,13 +24,22 @@ export const metadata: Metadata = {
     description:
       "Explore real-time transit tracking, healthcare management, and AI document search applications built by Ishan Chinthaka.",
     url: "https://ishan-chinthaka.vercel.app/projects",
-    type: "website"
+    type: "website",
+    images: [
+      {
+        url: "/portfolio-hero.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Ishan Chinthaka — Software Engineering Projects & Case Studies"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "Projects & Case Studies | Ishan Chinthaka",
     description:
       "Full-stack software systems, real-time IoT transit tracking, and AI document applications.",
+    images: ["/portfolio-hero.jpeg"],
     creator: "@ish_22"
   }
 };
