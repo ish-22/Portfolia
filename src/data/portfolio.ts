@@ -1,6 +1,6 @@
 export const profile = {
   name: "Ishan Chinthaka",
-  role: "Full-Stack Software Engineer",
+  role: "Software Engineer",
   label: "ISHAN CHINTHAKA — FULL-STACK ENGINEER",
   headline: "I build modern websites and software applications that help businesses solve real-world problems and create better digital experiences.",
   subhead: "I build responsive websites, custom business web applications, and database-driven software. From real-time bus tracking to AI-powered study tools, I turn business requirements into clean, working software that solves real problems.",
